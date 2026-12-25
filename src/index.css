@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #11130f;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3d35;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e9ad3b;
+}
+
+/* Binocular viewport mask feel */
+.binocular-active {
+  cursor: none;
+}
+
+/* Gentle scroll hint pulse */
+@keyframes scrollDot {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 0.4;
+  }
+}
+.animate-scroll-dot {
+  animation: scrollDot 1.8s ease-in-out infinite;
+}
+
+/* Subtle monsoon rain animation */
+@keyframes rainFall {
+  0% {
+    transform: translate(0, -18px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(-14px, 34px);
+    opacity: 0;
+  }
+}
+.rain-streak {
+  animation: rainFall 1.3s linear infinite;
+}
+
+/* Range slider styling for road & scrubber */
+input[type='range'].diviya-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+input[type='range'].diviya-range:active {
+  cursor: grabbing;
+}
+input[type='range'].diviya-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0;
+  height: 0;
+}
